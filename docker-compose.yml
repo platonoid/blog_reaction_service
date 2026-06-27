@@ -1,0 +1,36 @@
+services:
+  reaction-db:
+    image: postgres:16-alpine
+    container_name: reaction-db
+    env_file:
+      - .env
+    networks:
+      - services-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - reaction-db-data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d
+
+  reaction-service:
+    build: .
+    container_name: reaction-service
+    env_file:
+      - .env
+    ports:
+      - "${GRPC_PORT}:${GRPC_PORT}"
+    networks:
+      - services-network
+    depends_on:
+      reaction-db:
+        condition: service_healthy
+
+networks:
+  services-network:
+    external: true  
+
+volumes:
+  reaction-db-data:

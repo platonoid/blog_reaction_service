@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+option go_package = "blogreactionservice/protos/users;users";
+option csharp_namespace = "UserService.Presentation.Grpc.Protos";
+
+package user;
+
+service UserService {
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+  rpc FindUserById(FindUserByIdRequest) returns (FindUserByIdResponse);
+}
+
+message CreateUserRequest {
+  string first_name = 1;
+  string last_name = 2;
+  int64 age = 3;
+}
+
+message CreateUserResponse {
+  string user_id = 1;
+  string first_name = 2;
+  string last_name = 3;
+  int64 age = 4;
+}
+
+message FindUserByIdRequest {
+  string user_id = 1;
+}
+
+message FindUserByIdResponse {
+  string user_id = 1;
+  string first_name = 2;
+  string last_name = 3;
+  int64 age = 4;
+}
